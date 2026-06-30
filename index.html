@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ratan Clinic | Dr. Roshan Chhoriya</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#213145",
+                        "on-tertiary-fixed": "#001f26",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#004e5c",
+                        "outline": "#737686",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "primary": "#004ac6",
+                        "surface-variant": "#d3e4fe",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-tertiary-container": "#d7f6ff",
+                        "inverse-primary": "#b4c5ff",
+                        "on-surface-variant": "#434655",
+                        "secondary": "#006c49",
+                        "secondary-container": "#6cf8bb",
+                        "surface-bright": "#f8f9ff",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-container": "#00714d",
+                        "surface-container-highest": "#d3e4fe",
+                        "tertiary": "#005e6e",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#eff4ff",
+                        "tertiary-fixed-dim": "#4cd7f6",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#002113",
+                        "primary-container": "#2563eb",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-container": "#00788c",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c3c6d7",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#00174b",
+                        "surface-tint": "#0053db",
+                        "surface": "#f8f9ff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-background": "#0b1c30",
+                        "surface-container-high": "#dce9ff",
+                        "on-primary-container": "#eeefff",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-container": "#e5eeff",
+                        "secondary-fixed": "#6ffbbe",
+                        "tertiary-fixed": "#acedff",
+                        "background": "#f8f9ff",
+                        "on-surface": "#0b1c30"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.25rem",
+                        "3xl": "1.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "section-gap": "80px",
+                        "unit": "8px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "card-padding": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Manrope"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "headline-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    },
+                    "boxShadow": {
+                        "level-1": "0px 4px 20px rgba(0, 0, 0, 0.03)",
+                        "level-2": "0px 10px 40px rgba(0, 0, 0, 0.08)",
+                        "level-3": "0px 20px 60px rgba(0, 0, 0, 0.12)"
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-on-background/80 backdrop-blur-xl shadow-[0px_4px_20px_rgba(0,0,0,0.03)] transition-all duration-300">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop flex justify-between items-center h-20">
+<a class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim" href="#">
+                Ratan Clinic
+            </a>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-md text-label-md" href="#services">Services</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-md text-label-md" href="#doctors">Doctors</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-md text-label-md" href="#patient-care">Patient Care</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-md text-label-md" href="#gallery">Gallery</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-md text-label-md" href="#location">Location</a>
+</div>
+<button class="hidden md:inline-flex items-center justify-center bg-primary text-on-primary font-label-md text-label-md px-6 py-3 rounded-lg hover:opacity-80 transition-opacity shadow-level-1">
+                Book Appointment
+            </button>
+<!-- Mobile Menu Button -->
+<button id="mobile-menu-btn" class="md:hidden text-primary p-2 rounded-lg hover:bg-surface-container transition-colors focus:outline-none" aria-label="Toggle Menu">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu</span>
+</button>
+</div>
+
+<!-- Mobile Navigation Drawer -->
+<div id="mobile-drawer" class="fixed inset-0 z-50 invisible transition-all duration-300">
+    <!-- Backdrop overlay -->
+    <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-on-background/20 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+    <!-- Drawer content panel -->
+    <div id="mobile-drawer-content" class="absolute right-0 top-0 bottom-0 w-[280px] bg-surface/95 dark:bg-inverse-surface/95 backdrop-blur-xl p-6 shadow-level-3 flex flex-col gap-6 translate-x-full transition-transform duration-300">
+        <div class="flex justify-between items-center pb-4 border-b border-outline-variant/30">
+            <a class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim" href="#">
+                Ratan Clinic
+            </a>
+            <button id="mobile-drawer-close" class="text-on-surface-variant dark:text-outline-variant p-2 rounded-lg hover:bg-surface-container transition-colors focus:outline-none" aria-label="Close Menu">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <div class="flex flex-col gap-4">
+            <a class="mobile-nav-link text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-md text-label-md py-2 border-b border-outline-variant/10" href="#services">Services</a>
+            <a class="mobile-nav-link text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-md text-label-md py-2 border-b border-outline-variant/10" href="#doctors">Doctors</a>
+            <a class="mobile-nav-link text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-md text-label-md py-2 border-b border-outline-variant/10" href="#patient-care">Patient Care</a>
+            <a class="mobile-nav-link text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-md text-label-md py-2 border-b border-outline-variant/10" href="#gallery">Gallery</a>
+            <a class="mobile-nav-link text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-md text-label-md py-2 border-b border-outline-variant/10" href="#location">Location</a>
+        </div>
+        <button class="mt-auto w-full bg-primary text-on-primary font-label-md text-label-md px-6 py-3 rounded-lg hover:opacity-80 transition-opacity shadow-level-1">
+            Book Appointment
+        </button>
+    </div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative pt-24 md:pt-32 pb-16 md:pb-section-gap px-margin-mobile md:px-margin-desktop min-h-[85vh] lg:min-h-[90vh] flex items-center overflow-hidden">
+<!-- Background Animation -->
+<div class="absolute inset-0 w-full h-full -z-10 opacity-30">
+<!-- STITCH_SHADER_START:ANIMATION_4 class="w-full h-full" -->
+<div class="w-full h-full" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_4" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_4');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+void main() {
+    vec2 uv = v_texCoord;
+    float time = u_time * 0.2;
+    
+    // Create subtle floating particles
+    vec2 p1 = fract(uv * 10.0 + vec2(sin(time), cos(time)) * 0.1);
+    float d1 = length(p1 - 0.5);
+    float s1 = smoothstep(0.02, 0.0, d1) * 0.15;
+    
+    vec2 p2 = fract(uv * 15.0 - vec2(cos(time * 0.8), sin(time * 1.2)) * 0.15);
+    float d2 = length(p2 - 0.5);
+    float s2 = smoothstep(0.015, 0.0, d2) * 0.1;
+    
+    // Medical blue ambient tint
+    vec3 color = vec3(0.145, 0.509, 0.964); // #2563EB approximate
+    float alpha = (s1 + s2) * 0.12;
+    
+    gl_FragColor = vec4(color, alpha);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_4 -->
+</div>
+<div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-gutter items-center">
+<div class="fade-up space-y-6">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container shadow-level-1">
+<span class="text-yellow-500 text-lg">⭐</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">5.0 Rating (271+ Reviews)</span>
+</div>
+<h1 class="font-headline-lg-mobile md:font-display-lg text-headline-lg-mobile sm:text-headline-lg lg:text-display-lg text-on-background">
+                    Your Family's <br class="hidden sm:inline"/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-tertiary">Trusted Healthcare</span> <br class="hidden sm:inline"/>
+                    Partner in Pune
+                </h1>
+<p class="font-body-md md:font-body-lg text-body-md md:text-body-lg text-on-surface-variant max-w-xl">
+                    Experience compassionate care and medical excellence. Over 15 years of dedicated service to our community, ensuring your health is always in safe hands.
+                </p>
+<div class="flex flex-wrap gap-4 pt-2">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-6 py-3.5 md:px-8 md:py-4 rounded-[16px] hover:shadow-level-2 transition-all duration-300 shadow-level-1">
+                        Book Appointment
+                    </button>
+<button class="bg-[#F1F5F9] text-primary font-label-md text-label-md px-6 py-3.5 md:px-8 md:py-4 rounded-[16px] hover:bg-surface-container transition-all duration-300 shadow-level-1">
+                        Call Now
+                    </button>
+</div>
+</div>
+<div class="fade-up relative h-[320px] sm:h-[450px] lg:h-[600px] w-full rounded-[28px] overflow-hidden shadow-level-2 lg:ml-auto">
+<img alt="Dr. Roshan Chhoriya consulting with patients" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAARpi5Gnwawiu69_-N95N5GNit94O-a5fjeR4Rdg60cl4F6gxZOtaxuz8sOc8TWvi_Yra82-ZiDGY071LEfCxVBHeqCmsMnAkdzysPgWwfKKGLhhp63Ci2pJCVo-C8sKU2rfDHBSAJ6XQnpQW7dQrk558Gs-pHpLj5kJTLne_SR11Wkk9oo1dNY5Fi9wh2sEILKsVM4iBbK4Y_TU-Zzwb08n5Q69JF41xf1A3f_U5ccCB0-aR7BUmmq6NfDSclLBIGKYCZptI5Zjy"/>
+<!-- Glass Cards -->
+<div class="absolute bottom-4 left-4 md:bottom-8 md:left-8 bg-surface/80 backdrop-blur-xl p-3 md:p-4 rounded-2xl shadow-level-3 border border-white/20">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 md:w-12 md:h-12 bg-primary-container rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg md:text-2xl" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div>
+<p class="font-label-sm text-xs md:text-label-sm text-on-surface-variant">Experience</p>
+<p class="font-headline-md text-base md:text-headline-md text-on-surface">15+ Years</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust Bar -->
+<section class="py-8 md:py-12 bg-surface-container-lowest border-y border-outline-variant/30">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center fade-up">
+<div class="space-y-2">
+<p class="font-headline-lg-mobile md:font-display-lg text-headline-lg-mobile md:text-headline-lg lg:text-display-lg text-primary">15+</p>
+<p class="font-label-sm text-[10px] md:text-label-sm text-on-surface-variant uppercase tracking-wider">Years Experience</p>
+</div>
+<div class="space-y-2">
+<p class="font-headline-lg-mobile md:font-display-lg text-headline-lg-mobile md:text-headline-lg lg:text-display-lg text-primary">271+</p>
+<p class="font-label-sm text-[10px] md:text-label-sm text-on-surface-variant uppercase tracking-wider">Google Reviews</p>
+</div>
+<div class="space-y-2">
+<p class="font-headline-lg-mobile md:font-display-lg text-headline-lg-mobile md:text-headline-lg lg:text-display-lg text-primary">5.0</p>
+<p class="font-label-sm text-[10px] md:text-label-sm text-on-surface-variant uppercase tracking-wider">Star Rating</p>
+</div>
+<div class="space-y-2">
+<p class="font-headline-lg-mobile md:font-display-lg text-headline-lg-mobile md:text-headline-lg lg:text-display-lg text-primary">1000+</p>
+<p class="font-label-sm text-[10px] md:text-label-sm text-on-surface-variant uppercase tracking-wider">Happy Families</p>
+</div>
+</div>
+</section>
+<!-- Why Choose Us -->
+<section class="py-16 md:py-section-gap bg-background">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-10 md:mb-16 fade-up">
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-4">Why Choose Ratan Clinic</h2>
+<p class="font-body-md md:font-body-lg text-body-md md:text-body-lg text-on-surface-variant max-w-2xl mx-auto">Delivering premium healthcare with precision, empathy, and affordability.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-gutter fade-up">
+<!-- Feature Cards -->
+<div class="bg-surface-container-lowest p-6 md:p-card-padding rounded-[20px] shadow-level-1 hover:shadow-level-2 transition-shadow duration-300">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<h3 class="font-headline-md text-body-lg font-semibold text-on-surface mb-2">Personalized Care</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tailored treatment plans focused on your unique health needs.</p>
+</div>
+<div class="bg-surface-container-lowest p-6 md:p-card-padding rounded-[20px] shadow-level-1 hover:shadow-level-2 transition-shadow duration-300">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<h3 class="font-headline-md text-body-lg font-semibold text-on-surface mb-2">Affordable</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Premium healthcare services accessible to everyone in the community.</p>
+</div>
+<div class="bg-surface-container-lowest p-6 md:p-card-padding rounded-[20px] shadow-level-1 hover:shadow-level-2 transition-shadow duration-300">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">schedule</span>
+</div>
+<h3 class="font-headline-md text-body-lg font-semibold text-on-surface mb-2">Flexible Timings</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Convenient appointment slots tailored to your busy schedule.</p>
+</div>
+<div class="bg-surface-container-lowest p-6 md:p-card-padding rounded-[20px] shadow-level-1 hover:shadow-level-2 transition-shadow duration-300">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<h3 class="font-headline-md text-body-lg font-semibold text-on-surface mb-2">Expert Staff</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Highly qualified professionals dedicated to medical excellence.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Meet the Doctor -->
+<section class="py-16 md:py-section-gap bg-surface-container-low" id="doctors">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+<div class="fade-up relative h-[300px] sm:h-[450px] lg:h-[500px] rounded-[28px] overflow-hidden shadow-level-2">
+<img alt="Dr. Roshan Chhoriya headshot" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvHyEEtfBtN-APSIpk3ig_UYmupiQDD-j0MN7qs1tWFZEAALXv-MToV7FaZIKbdoCwr5kvbfWrmMx6-issp32jTbf2yIEclW27RVOY8PYZhf1MBg8_ygzvigKuwOgo1cRKiapIQqEPkavOnAZA2r7aZHvy4SKofBn_DMQ8hGKMUKX8xSZ3ZD8RPmKYOPZ-f7dRMx8EozEaQ6my2BFrbEBPMRQBgRMsQ69SYfdeUi_9uUrDV6NSBlTVC86yX3LijmOmFPN7jO1EaMah"/>
+</div>
+<div class="fade-up space-y-6">
+<h2 class="font-headline-lg text-headline-lg text-on-background">Dr. Roshan Chhoriya</h2>
+<p class="font-body-lg text-body-lg text-primary font-medium">Chief Physician &amp; Founder</p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        With over 15 years of dedicated practice, Dr. Roshan Chhoriya has built Ratan Clinic on a foundation of trust, precise diagnostics, and compassionate patient care. His mission is to make premium healthcare accessible, ensuring every family receives the attention they deserve.
+                    </p>
+<div class="pt-6 border-t border-outline-variant/30">
+<h3 class="font-headline-md text-body-lg font-semibold mb-4">Core Values</h3>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 text-on-surface-variant font-body-sm">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                Empathetic Patient Listening
+                            </li>
+<li class="flex items-center gap-3 text-on-surface-variant font-body-sm">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                Evidence-Based Treatments
+                            </li>
+<li class="flex items-center gap-3 text-on-surface-variant font-body-sm">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                Long-term Health Monitoring
+                            </li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Gallery Section -->
+<section class="py-16 md:py-section-gap bg-background" id="gallery">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-10 md:mb-16 fade-up">
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-4">Clinic Gallery</h2>
+<p class="font-body-md md:font-body-lg text-body-md md:text-body-lg text-on-surface-variant">Experience our modern, welcoming environment designed for your comfort.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-gutter fade-up">
+<div class="h-[250px] sm:h-[350px] md:h-[400px] rounded-[20px] overflow-hidden shadow-level-1">
+<img alt="Modern clinic interior" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHFdGmkEnvCuIDIWgKqyw39SyawFzqUlEeqUQV3xqnUauXGfoy-U_uW-BPuTMFC-5vtCmzLHcU9VYlJ5K9E3ENy7iydLO1AuZtB0zLPzQIJZpAOXGttDZjXnsdv3O9Nq3EhVivK-pzdCNUQM7fPv27EgxNPjLx_zlnzeELj8xUZjNTC8ZxwiXVS7sUQpQ3pbeu5JVU9hRUukc8H_EVPMPu693ddw50scKDsjNnXovsDmQQvHWFLDlu-cRYky5PaPNfCE-XNiTk2Jze"/>
+</div>
+<div class="grid grid-rows-2 gap-6 md:gap-gutter">
+<div class="h-[140px] sm:h-[188px] rounded-[20px] overflow-hidden shadow-level-1 bg-surface-container flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A clean, state-of-the-art medical consultation room with bright natural light, professional medical equipment neatly arranged, minimal white and soft blue decor, premium clinical aesthetic, highly detailed photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBH9VegWwvY9pING__Q4Ws9FQX6VfnqdgVDT1qa7Z3IIfAw6rhdoRcwG3mjoiSLb45fjHUFozHP_MsTmDaa8iP6NHy6lLYqgFIqNgnIokPjelSyrx8eaN5oqdLt_Pxg-4yLIkCyPaJwK43LTwNTaKXBc5ucWjCLaYKLvCC6T9brTslotNPy1feDKEVlvk-w1fcVXi6VfhcOIE0A_HCLDmfjRXauTie9fMGmA-7o0nz_Nav9t1gzTgpgRGXoXDKpQ3gh772AN0RQcUBy"/>
+</div>
+<div class="h-[140px] sm:h-[188px] rounded-[20px] overflow-hidden shadow-level-1 bg-surface-container flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A smiling, professional medical receptionist sitting at a sleek, modern front desk in a luxury clinic. Warm soft lighting, neat environment, welcoming atmosphere, premium healthcare setting, high-resolution lifestyle photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrMfbCTD8QFtez1-fvQKNUAcRTBf6KcEwuGJJ_f0FQku16J_TvixYwaPwV_gwLlFl5c-dj0DRYeoF2hdq_jAD6SbK1Tr6YS9VdmXrFher4Ew_Ox9744ITlLaNzXaroZkzEhCgxyYEv0zI_pz-p1IjLsSLFEvyv_BbK-vfce7wVRQSCM4bNjkY4nDH8l3h-h6KKVPClw0vdYcE1e7nMxN7oDCrpENTp9Rue0e-Odbkra0IHMciv9vtqc9FjWREnzRQBaKr-8CcGtY_O"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full pt-16 md:pt-section-gap pb-10 bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant/20 mt-16">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-gutter mb-8">
+<div class="space-y-4">
+<h4 class="font-headline-md text-headline-md font-bold text-on-surface dark:text-inverse-on-surface">Ratan Clinic</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-outline-variant">Precision Healthcare Elevated.</p>
+</div>
+<div class="space-y-4">
+<a class="block text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-body-sm text-body-sm" href="#">Privacy Policy</a>
+<a class="block text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-body-sm text-body-sm" href="#">Terms of Service</a>
+</div>
+<div class="space-y-4">
+<a class="block text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-body-sm text-body-sm" href="#">Medical Disclaimer</a>
+<a class="block text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-body-sm text-body-sm" href="#">Contact Us</a>
+</div>
+<div class="space-y-4">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md px-6 py-3 rounded-lg hover:opacity-80 transition-opacity shadow-level-1">
+                    Book Appointment
+                </button>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop pt-8 border-t border-outline-variant/20 text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-outline-variant">
+                © 2024 Ratan Clinic. Precision Healthcare Elevated.
+            </p>
+</div>
+</footer>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Simple Intersection Observer for fade-up animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-up').forEach((el) => {
+                observer.observe(el);
+            });
+
+            // Mobile Navigation Drawer Toggle Logic
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileDrawer = document.getElementById('mobile-drawer');
+            const mobileDrawerBackdrop = document.getElementById('mobile-drawer-backdrop');
+            const mobileDrawerContent = document.getElementById('mobile-drawer-content');
+            const mobileDrawerClose = document.getElementById('mobile-drawer-close');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function openDrawer() {
+                mobileDrawer.classList.remove('invisible');
+                // Force layout reflow before animations
+                mobileDrawer.offsetHeight;
+                mobileDrawerBackdrop.classList.remove('opacity-0');
+                mobileDrawerBackdrop.classList.add('opacity-100');
+                mobileDrawerContent.classList.remove('translate-x-full');
+                mobileDrawerContent.classList.add('translate-x-0');
+                document.body.style.overflow = 'hidden'; // Lock background scrolling
+            }
+
+            function closeDrawer() {
+                mobileDrawerBackdrop.classList.remove('opacity-100');
+                mobileDrawerBackdrop.classList.add('opacity-0');
+                mobileDrawerContent.classList.remove('translate-x-0');
+                mobileDrawerContent.classList.add('translate-x-full');
+                document.body.style.overflow = ''; // Unlock background scrolling
+                
+                // Wait for animation to finish before setting invisible
+                setTimeout(() => {
+                    if (mobileDrawerContent.classList.contains('translate-x-full')) {
+                        mobileDrawer.classList.add('invisible');
+                    }
+                }, 300);
+            }
+
+            mobileMenuBtn.addEventListener('click', openDrawer);
+            mobileDrawerClose.addEventListener('click', closeDrawer);
+            mobileDrawerBackdrop.addEventListener('click', closeDrawer);
+
+            // Close drawer when link clicked
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    closeDrawer();
+                });
+            });
+        });
+    </script>
+</body></html>
